@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You, My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<audio autoplay loop id="bgMusic">
+  <source src="https://www.bensound.com/bensound-music/bensound-thejazzpiano.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.15; // VERY soft (0.0 – 1.0)
+</script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      background: linear-gradient(to bottom, #fdeff2, #f9c5d1);
+      color: #2b2b2b;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", serif;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 25px;
+      padding: 40px;
+      margin: 50px 0;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .message {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      text-align: left;
+    }
+
+    .message span {
+      color: #e75480;
+      font-weight: 500;
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      margin: 20px 0;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      background: #e75480;
+      border: none;
+      color: white;
+      padding: 16px 36px;
+      font-size: 1.1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    footer {
+      margin-top: 70px;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="heart">❤️</div>
+
+    <h1>To My Favorite Person</h1>
+    <p class="subtitle">Happy Valentine’s Day, <strong>💖 My SS 💖</strong></p>
+
+    <div class="card">
+      <h2>A Letter From My Heart</h2>
+      <p class="message">
+        My love,<br><br>
+
+        
+        For a year and a half, you’ve been my favorite part of every day.I don’t think I’ll ever fully find the words for what you mean to me
+        but I want to try, because you deserve to hear it in every way possible.<br><br>
+
+        Loving you feels like <span>home</span>.  
+        Like safety. Like laughter that comes naturally and silence that never feels empty.<br><br>
+
+        You make my world softer just by being in it.
+        You turn ordinary moments into memories I want to hold onto forever.
+        And every day, without even trying, you remind me how lucky I am.<br><br>
+
+        I love you for who you are, for who you’ve been,
+        and for who you’re becoming.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>I Promise You</h2>
+      <p class="message">
+        I promise to choose you even on the hard days.<br><br>
+        I promise to listen to you, to grow together and to protect your heart as carefully as my own.<br><br>
+        I promise to love you loudly when you need reassurance,
+        and quietly when you just need someone there.<br><br>
+        Please never ever say that you feel alone even when you have me in your life. No matter where life takes us,
+        <span>
+             you will never walk alone</span>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>One Last Thing…</h2>
+      <p class="message" style="text-align:center;">
+        There’s no one else I’d rather do life with.<br><br>
+        Not today. Not tomorrow. Not ever.
+      </p>
+
+      <button onclick="revealLove()">One last question ❤️</button>
+
+      <p id="finalMessage" style="display:none; margin-top:30px; font-size:1.3rem; color:#e75480;">
+ Will you be my Valentine?</h2>
+ 
+ 
+        <button onclick="sayYes()">Yes❤️‍🔥<button onclick="sayYes()">Yes, Why you looking for a no? 😤</button>
+      </div>
+ 
+      <div id="Yes❤️‍🔥<Message">
+        A text from you would honestly make me the happiest person right now. I’ll be right here, waiting for you.  ❤️‍🔥
+      </div>
+    </div>
+    
+    
+      <script>
+  function revealLove() {
+    document.getElementById("valentine").style.display = "block";
+  }
+
+  function sayYes() {
+    document.getElementById("yesMessage").style.display = "block";
+    document.getElementById("noMessage").style.display = "none";
+    createHearts();
+  }
+
+  function sayNo() {
+    document.getElementById("noMessage").style.display = "block";
+    document.getElementById("yesMessage").style.display = "none";
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("floating-heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  }
+</script>
+
+    
+
+    <footer>
+      Forever yours,<br>
+      <strong>💖 Adit Agrawal 💖</strong>
+    </footer>
+  </div>
+
+  <script>
+    function revealLove() {
+      document.getElementById("finalMessage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
